@@ -20,15 +20,15 @@ export const NAV_LINKS = [
   { href: "/#faq", label: "FAQ" },
 ];
 
-export type BillingInterval = "monthly" | "yearly";
-export type Channel = "whatsapp" | "instagram" | "both";
-export type TierId = "starter" | "growth" | "scale";
+export type DemoChannel = "whatsapp" | "instagram";
 
-export const CHANNELS: { id: Channel; label: string; badge?: string }[] = [
+export const DEMO_CHANNELS: { id: DemoChannel; label: string }[] = [
   { id: "whatsapp", label: "WhatsApp" },
   { id: "instagram", label: "Instagram" },
-  { id: "both", label: "Both", badge: "Save 15%" },
 ];
+
+export type BillingInterval = "monthly" | "yearly";
+export type TierId = "ai-starter" | "ai-business" | "ai-growth-360";
 
 export interface Tier {
   id: TierId;
@@ -37,198 +37,107 @@ export interface Tier {
   badge?: string;
   desc: string;
   price: Record<BillingInterval, number>;
+  stats: { value: string; label: string }[];
   features: string[];
+  excluded?: string[];
+  addons: string[];
+  addonNote?: string;
   cta: string;
 }
 
-/**
- * Yearly = "2 months free" (10x the monthly price) for every plan, on every
- * channel — keep this rule the same everywhere so the pricing page reads as
- * one consistent system. The Razorpay plan for each (channel, tier,
- * interval) combination must be kept in sync by hand — see lib/razorpay.ts.
- */
+// Yearly = "2 months free" (10x monthly) on every plan.
 function withYearly(monthly: number): Record<BillingInterval, number> {
   return { monthly, yearly: monthly * 10 };
 }
 
-// The three prices you set — unchanged. Same price whether a business picks
-// WhatsApp-only or Instagram-only (matches how Siraa Labs prices their two
-// single-channel tracks identically per tier too).
-const BASE_MONTHLY: Record<TierId, number> = {
-  starter: 3499,
-  growth: 7500,
-  scale: 12999,
-};
-
-// "Both" = WhatsApp + Instagram at once, priced at 15% off buying the two
-// single-channel plans separately.
-function bothMonthly(tier: TierId): number {
-  return Math.round(BASE_MONTHLY[tier] * 2 * 0.85);
-}
-
-const TIER_META: Record<TierId, { name: string; desc: string; featured?: boolean; badge?: string; cta: string }> = {
-  starter: {
-    name: "Starter",
-    desc: "For a single shop or clinic testing the water.",
-    cta: "Choose plan",
+// Siraa Labs list price + 60%, rounded to the nearest ₹…99 / round thousand:
+// ₹2,999 → ₹4,799 · ₹7,999 → ₹12,799 · ₹35,000 → ₹56,000.
+// Add-ons below are +60% too. Meta ad *spend* figures are pass-through, not marked up.
+export const PLANS: Tier[] = [
+  {
+    id: "ai-starter",
+    name: "AI Starter",
+    desc: "Never miss a customer enquiry.",
+    price: withYearly(4799),
+    stats: [
+      { value: "50", label: "new leads / day" },
+      { value: "1", label: "owner / admin login" },
+    ],
+    features: [
+      "AI replies on WhatsApp or Instagram",
+      "Quick follow-up",
+      "Basic lead inbox with contact details & conversation history",
+      "Email support",
+    ],
+    excluded: ["Salesperson seats", "Daily reports", "Custom workflows", "Meta ads management"],
+    addons: ["Lead booster: 150 leads/day · +₹3,200/mo"],
+    cta: "Start with Starter",
   },
-  growth: {
-    name: "Growth",
-    desc: "For a business that runs real sales on WhatsApp.",
+  {
+    id: "ai-business",
+    name: "AI Business",
     featured: true,
-    badge: "Most chosen",
-    cta: "Choose plan",
+    badge: "Most popular",
+    desc: "Turn enquiries into qualified sales opportunities.",
+    price: withYearly(12799),
+    stats: [
+      { value: "150", label: "new leads / day" },
+      { value: "3", label: "salesperson seats" },
+    ],
+    features: [
+      "WhatsApp and Instagram AI agents",
+      "Quick follow-up",
+      "Lead qualification",
+      "Full CRM and sales pipeline",
+      "Salesperson assignment",
+      "Daily reports: qualified leads, won leads & reasons for lack of interest",
+      "Priority support",
+      "Custom workflows (quoted by complexity)",
+    ],
+    addons: [
+      "500 leads/day · +₹8,000/mo",
+      "Extra seats · +₹1,600/seat/mo",
+      "Meta ads management · +₹19,200/mo",
+    ],
+    addonNote: "Ad spend separate, starts at ₹10,000/mo.",
+    cta: "Get AI Business",
   },
-  scale: {
-    name: "Scale",
-    desc: "For multi-branch teams and higher volume.",
-    cta: "Talk to us",
+  {
+    id: "ai-growth-360",
+    name: "AI Growth 360",
+    desc: "Generate leads, qualify them with AI, and manage sales in one place.",
+    price: withYearly(56000),
+    stats: [
+      { value: "500", label: "new leads / day" },
+      { value: "7", label: "salesperson seats" },
+    ],
+    features: [
+      "Everything in AI Business",
+      "Managed Meta advertising",
+      "₹10,000 Meta ad spend included",
+      "Campaign performance visibility",
+      "Daily reports: qualified leads, won leads & reasons for lack of interest",
+      "Priority support",
+      "Custom workflows (quoted by complexity)",
+    ],
+    addons: ["2,000 leads/day · +₹40,000/mo", "Extra seats · +₹1,600/seat/mo"],
+    addonNote: "Ad spend above the included ₹10,000 charged separately.",
+    cta: "Get Growth 360",
   },
-};
+];
 
-export const PLANS: Record<Channel, Tier[]> = {
-  whatsapp: [
-    {
-      id: "starter",
-      ...TIER_META.starter,
-      price: withYearly(BASE_MONTHLY.starter),
-      features: [
-        "Unlimited AI messages (inbound)",
-        "Out-of-window follow-ups: 50 / month",
-        "AI reports: 50 / month",
-        "Hindi + English",
-        "Email support",
-      ],
-    },
-    {
-      id: "growth",
-      ...TIER_META.growth,
-      price: withYearly(BASE_MONTHLY.growth),
-      features: [
-        "Everything in Starter, plus:",
-        "Outbound campaigns: 10 campaigns",
-        "Out-of-window follow-ups: 3,000 / month",
-        "Quick follow-ups: 10,000 / month",
-        "AI reports: 250 / month",
-        "Product catalogue: 50 products",
-        "Share quotations on WhatsApp: 250 / month",
-        "Priority support",
-      ],
-    },
-    {
-      id: "scale",
-      ...TIER_META.scale,
-      price: withYearly(BASE_MONTHLY.scale),
-      features: [
-        "Everything in Growth, plus:",
-        "Connect up to 3 numbers (extra ₹1,000/mo each)",
-        "Outbound campaigns: 100 campaigns",
-        "Out-of-window follow-ups: 20,000 / month",
-        "Quick follow-ups: 100,000 / month",
-        "AI reports: 2,500 / month",
-        "Product catalogue: 250 products",
-        "Dedicated onboarding manager",
-        "Enterprise APIs on demand",
-      ],
-    },
-  ],
-  instagram: [
-    {
-      id: "starter",
-      ...TIER_META.starter,
-      desc: "For a single store or studio testing the water.",
-      price: withYearly(BASE_MONTHLY.starter),
-      features: [
-        "Unlimited AI messages (inbound)",
-        "AI reports: 50 / month",
-        "Hindi + English",
-        "Email support",
-      ],
-    },
-    {
-      id: "growth",
-      ...TIER_META.growth,
-      desc: "For a business that runs real sales on Instagram DMs.",
-      price: withYearly(BASE_MONTHLY.growth),
-      features: [
-        "Everything in Starter, plus:",
-        "Comments-to-DM: unlimited",
-        "Quick follow-ups: 10,000 / month",
-        "AI reports: 250 / month",
-        "Product catalogue: 50 products",
-        "Share quotations on Instagram: 500 / month",
-        "Instagram post analytics",
-        "Priority support",
-      ],
-    },
-    {
-      id: "scale",
-      ...TIER_META.scale,
-      price: withYearly(BASE_MONTHLY.scale),
-      features: [
-        "Everything in Growth, plus:",
-        "Connect up to 3 accounts (extra ₹1,000/mo each)",
-        "Comments-to-DM: unlimited",
-        "Quick follow-ups: 100,000 / month",
-        "AI reports: 2,500 / month",
-        "Product catalogue: 250 products",
-        "Share quotations on Instagram: 2,500 / month",
-        "Dedicated onboarding manager",
-        "Enterprise APIs on demand",
-      ],
-    },
-  ],
-  both: [
-    {
-      id: "starter",
-      ...TIER_META.starter,
-      desc: "WhatsApp + Instagram together, for one shop testing the water.",
-      price: withYearly(bothMonthly("starter")),
-      features: [
-        "Unlimited AI messages (inbound) — WhatsApp & Instagram",
-        "Out-of-window follow-ups: 50 / month (WhatsApp)",
-        "AI reports: 50 / month",
-        "Hindi + English",
-        "Email support",
-      ],
-    },
-    {
-      id: "growth",
-      ...TIER_META.growth,
-      desc: "WhatsApp + Instagram together, for a business that runs real sales.",
-      price: withYearly(bothMonthly("growth")),
-      features: [
-        "Everything in Starter, plus:",
-        "Outbound campaigns: 10 campaigns",
-        "Comments-to-DM: unlimited",
-        "Out-of-window follow-ups: 3,000 / month (WhatsApp)",
-        "Quick follow-ups: 10,000 / month",
-        "AI reports: 250 / month",
-        "Product catalogue: 50 products",
-        "Share quotations (WhatsApp & Instagram): 500 / month",
-        "Instagram post analytics",
-        "Priority support",
-      ],
-    },
-    {
-      id: "scale",
-      ...TIER_META.scale,
-      desc: "WhatsApp + Instagram together, for multi-branch teams and higher volume.",
-      price: withYearly(bothMonthly("scale")),
-      features: [
-        "Everything in Growth, plus:",
-        "Connect up to 3 numbers/accounts (extra ₹1,000/mo each)",
-        "Outbound campaigns: 100 campaigns",
-        "Out-of-window follow-ups: 20,000 / month (WhatsApp)",
-        "Quick follow-ups: 100,000 / month",
-        "AI reports: 2,500 / month",
-        "Product catalogue: 250 products",
-        "Dedicated onboarding manager",
-        "Enterprise APIs on demand",
-      ],
-    },
-  ],
-};
+export const PLAN_NOTES = [
+  "Lead limits refer to unique new leads per day across connected channels; repeat messages from the same lead are not counted as new leads.",
+  "AI Starter includes a basic lead inbox for viewing leads and conversations, but no salesperson seats or advanced CRM workflows.",
+  "Quick follow-up is included in every plan. Messaging and AI usage remain subject to platform policies and applicable usage limits or charges.",
+  "Custom workflow development is available only on AI Business and AI Growth 360, quoted separately according to complexity.",
+  "Meta ad spend above the included ₹10,000 in Growth 360 is charged separately. The Business ads add-on excludes ad spend.",
+  "Prices are in INR; applicable taxes, platform messaging fees and separately quoted implementation work are additional unless agreed otherwise.",
+];
+
+export function findTier(id: string | undefined): Tier | undefined {
+  return PLANS.find((t) => t.id === id);
+}
 
 export function formatINR(amount: number): string {
   return new Intl.NumberFormat("en-IN", {
@@ -238,7 +147,6 @@ export function formatINR(amount: number): string {
   }).format(amount);
 }
 
-export function signupHref(channel: Channel, tier?: TierId, interval: BillingInterval = "monthly"): string {
-  if (!tier) return "/signup";
-  return `/signup?channel=${channel}&plan=${tier}&interval=${interval}`;
+export function signupHref(tier: TierId, interval: BillingInterval = "monthly"): string {
+  return `/signup?plan=${tier}&interval=${interval}`;
 }

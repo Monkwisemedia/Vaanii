@@ -1,22 +1,25 @@
 "use client";
 
 import { useState } from "react";
-import { CHANNELS, type Channel } from "@/lib/site";
+import { DEMO_CHANNELS, type DemoChannel } from "@/lib/site";
 
 const BUSINESS_TYPES = [
-  "D2C brand",
-  "Clinic or salon",
+  "E-commerce / D2C",
   "Real estate",
-  "Coaching / edtech",
-  "Restaurant",
-  "Local service",
+  "Clinic",
+  "Salon or spa",
+  "Gym",
+  "Coaching",
+  "Retail store",
+  "Travel",
+  "Car care",
   "Other",
 ];
 
 export function DemoRequestForm() {
   const [businessName, setBusinessName] = useState("");
   const [businessType, setBusinessType] = useState("");
-  const [channel, setChannel] = useState<Channel>("whatsapp");
+  const [channel, setChannel] = useState<DemoChannel>("whatsapp");
   const [phone, setPhone] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
@@ -90,7 +93,7 @@ export function DemoRequestForm() {
 
         <fieldset className="chip-group" style={{ border: 0, padding: 0, margin: 0 }}>
           <legend>Which channel do you want to test?</legend>
-          {CHANNELS.map((c) => (
+          {DEMO_CHANNELS.map((c) => (
             <button
               key={c.id}
               type="button"

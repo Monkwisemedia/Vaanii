@@ -1,6 +1,6 @@
 import "server-only";
 import Razorpay from "razorpay";
-import type { Channel, TierId, BillingInterval } from "@/lib/site";
+import type { TierId, BillingInterval } from "@/lib/site";
 
 export function isRazorpayConfigured(): boolean {
   return Boolean(
@@ -24,21 +24,18 @@ export function getRazorpay(): Razorpay {
 }
 
 /**
- * Maps a (channel, tier, interval) triple to the Razorpay Plan ID created
- * in the dashboard (Subscriptions → Plans). Keep these env vars in sync
- * with the prices in lib/site.ts — Razorpay is the actual source of truth
- * for what gets charged. Naming: RAZORPAY_PLAN_<CHANNEL>_<TIER>_<INTERVAL>.
+ * Maps a (tier, interval) pair to the Razorpay Plan ID created in the
+ * dashboard (Subscriptions → Plans). Keep these env vars in sync with the
+ * prices in lib/site.ts — Razorpay is the actual source of truth for what
+ * gets charged. Naming: RAZORPAY_PLAN_<TIER>_<INTERVAL>, e.g.
+ * RAZORPAY_PLAN_AI_BUSINESS_MONTHLY.
  */
-function envKeyFor(channel: Channel, tier: TierId, interval: BillingInterval): string {
-  return `RAZORPAY_PLAN_${channel.toUpperCase()}_${tier.toUpperCase()}_${interval.toUpperCase()}`;
+function envKeyFor(tier: TierId, interval: BillingInterval): string {
+  return `RAZORPAY_PLAN_${tier.replace(/-/g, "_").toUpperCase()}_${interval.toUpperCase()}`;
 }
 
-export function getRazorpayPlanId(
-  channel: Channel,
-  tier: TierId,
-  interval: BillingInterval
-): string | null {
-  return process.env[envKeyFor(channel, tier, interval)] || null;
+export function getRazorpayPlanId(tier: TierId, interval: BillingInterval): string | null {
+  return process.env[envKeyFor(tier, interval)] || null;
 }
 
 /** 10 years of billing cycles — Razorpay requires a total_count, this is "effectively forever". */

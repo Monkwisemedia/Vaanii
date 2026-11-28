@@ -7,7 +7,7 @@ import {
   isRazorpayConfigured,
   totalCountFor,
 } from "@/lib/razorpay";
-import { PLANS, CHANNELS, type BillingInterval, type Channel } from "@/lib/site";
+import { findTier, type BillingInterval } from "@/lib/site";
 
 export async function POST(request: Request) {
   if (!isRazorpayConfigured()) {
@@ -27,22 +27,17 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const channelId = String(body.channel || user.user_metadata?.channel || "whatsapp");
-  const channel: Channel = CHANNELS.some((c) => c.id === channelId)
-    ? (channelId as Channel)
-    : "whatsapp";
-  const tierId = String(body.plan || user.user_metadata?.plan || "");
+  const tier = findTier(String(body.plan || user.user_metadata?.plan || ""));
   const interval: BillingInterval = body.interval === "yearly" ? "yearly" : "monthly";
-  const tier = PLANS[channel].find((t) => t.id === tierId);
 
   if (!tier) {
     return NextResponse.json({ error: "Pick a plan first." }, { status: 400 });
   }
 
-  const planId = getRazorpayPlanId(channel, tier.id, interval);
+  const planId = getRazorpayPlanId(tier.id, interval);
   if (!planId) {
     return NextResponse.json(
-      { error: `No Razorpay plan is configured yet for ${tier.name} (${channel}, ${interval}).` },
+      { error: `No Razorpay plan is configured yet for ${tier.name} (${interval}).` },
       { status: 503 }
     );
   }
@@ -56,7 +51,6 @@ export async function POST(request: Request) {
       notes: {
         user_id: user.id,
         email: user.email || "",
-        channel,
         tier: tier.id,
         interval,
       },
@@ -68,10 +62,9 @@ export async function POST(request: Request) {
     // to this table (see supabase/migrations); the webhook is the only
     // thing allowed to ever mark a row "active".
     const admin = createAdminClient();
-    await admin.from("subscriptions").upsert(
+    const { error: dbError } = await admin.from("subscriptions").upsert(
       {
         user_id: user.id,
-        channel,
         tier: tier.id,
         interval,
         status: "pending",
@@ -80,6 +73,16 @@ export async function POST(request: Request) {
       },
       { onConflict: "razorpay_subscription_id" }
     );
+
+    // Without this row the webhook has nothing to mark "active", so a
+    // customer could pay and never get access — refuse to open checkout.
+    if (dbError) {
+      console.error("Couldn't record pending subscription", dbError);
+      return NextResponse.json(
+        { error: "Couldn't start checkout. Please try again shortly." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({
       subscriptionId: subscription.id,

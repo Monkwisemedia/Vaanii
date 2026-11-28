@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
-import { CHANNELS } from "@/lib/site";
+import { DEMO_CHANNELS } from "@/lib/site";
 
 /**
  * Public lead-capture form on the homepage ("See Vaanii on your own
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   const businessType = String(body.businessType || "").trim();
   const phone = String(body.phone || "").trim();
   const channelId = String(body.channel || "whatsapp");
-  const channel = CHANNELS.some((c) => c.id === channelId) ? channelId : "whatsapp";
+  const channel = DEMO_CHANNELS.some((c) => c.id === channelId) ? channelId : "whatsapp";
 
   if (businessName.length < 2) {
     return NextResponse.json({ error: "Enter your business name." }, { status: 400 });

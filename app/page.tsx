@@ -7,6 +7,7 @@ import { RoiCalculator } from "@/components/RoiCalculator";
 import { Pricing } from "@/components/Pricing";
 import { DemoRequestForm } from "@/components/DemoRequestForm";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PLAN_NOTES } from "@/lib/site";
 
 const INTEGRATIONS = [
   {
@@ -50,9 +51,9 @@ const INTEGRATIONS = [
         <path d="m2 17 10 5 10-5M2 12l10 5 10-5" />
       </>
     ),
-    title: "Enterprise APIs",
-    body: "Custom CRM, ERP or internal systems connected on demand.",
-    tag: "On Scale",
+    title: "Custom workflows",
+    body: "Your CRM, ERP or internal systems connected — quoted by complexity.",
+    tag: "Business & 360",
   },
 ];
 
@@ -73,7 +74,7 @@ const FEATURES = [
       </>
     ),
     title: "Lead qualification",
-    body: "Asks budget, location, timeline — scores the lead and pushes hot ones to your team.",
+    body: "Asks budget, requirement and timeline — separates serious buyers from browsers before your team spends a minute.",
   },
   {
     cls: "f--tall",
@@ -94,8 +95,8 @@ const FEATURES = [
         <path d="M14 2v6h6M9 13l2 2 4-4" />
       </>
     ),
-    title: "Catalogue & payment links",
-    body: "Shares product cards, prices and a UPI or Razorpay link right in the thread — the sale closes without leaving the chat.",
+    title: "Catalogue, quotes & payment links",
+    body: "Trained on your catalogue — recommends the right product, shares quotes and a UPI or Razorpay link right in the thread.",
   },
   {
     cls: "f--reg",
@@ -116,8 +117,8 @@ const FEATURES = [
         <path d="m7 14 4-4 4 4 5-6" />
       </>
     ),
-    title: "Broadcasts & follow-ups",
-    body: "Nudges the ones who went quiet, announces a drop or an offer — within WhatsApp & Instagram policy.",
+    title: "Quick follow-ups",
+    body: "Leads who go quiet get a nudge at the right time — inside the 24-hour window, or with an approved template after it. In every plan.",
   },
   {
     cls: "f--reg",
@@ -127,8 +128,8 @@ const FEATURES = [
         <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5M3 12c0 1.7 4 3 9 3s9-1.3 9-3" />
       </>
     ),
-    title: "Everything, on the Vaanii platform",
-    body: "Every contact, chat, tag and outcome lives in your Vaanii dashboard — full history, charts and requirements, all in one place.",
+    title: "CRM, pipeline & assignment",
+    body: "Every lead lands in a full CRM and sales pipeline on the Vaanii platform. Assign hot leads to salespeople with the entire chat history attached.",
   },
   {
     cls: "f--reg",
@@ -138,41 +139,79 @@ const FEATURES = [
         <circle cx="12" cy="12" r="9" />
       </>
     ),
-    title: "Analytics dashboard",
-    body: "Reply times, resolution rate, revenue attributed, and the questions customers ask most.",
+    title: "Daily reports",
+    body: "Every morning: qualified leads, won leads, and the reasons people weren’t interested — so you know exactly what to fix.",
   },
 ];
 
 const CASES = [
   {
-    tag: "D2C brands",
+    tag: "D2C & e-commerce",
     title: "Turns enquiries into checkouts",
     body: "Answers “price?” and “COD available?”, shares the product, drops the payment link, recovers the abandoned cart.",
   },
   {
-    tag: "Clinics & salons",
-    title: "Fills the appointment book",
-    body: "Shares services and prices, offers open slots, confirms, and cuts no-shows with a day-before reminder.",
-  },
-  {
     tag: "Real estate",
     title: "Qualifies before you call",
-    body: "Captures budget, location and possession timeline, sends the brochure, books the site visit.",
+    body: "Qualifies property enquiries, books site visits and follows up until they buy.",
   },
   {
-    tag: "Coaching & edtech",
+    tag: "Clinics & doctors",
+    title: "Fills the appointment book",
+    body: "Books appointments on WhatsApp, cuts no-shows and brings patients back for follow-ups.",
+  },
+  {
+    tag: "Auto detailing & car care",
+    title: "Rebooks the next service",
+    body: "Reminds customers when their wash, coating or service is due — and rebooks on WhatsApp.",
+  },
+  {
+    tag: "Salons & spas",
+    title: "Keeps the chairs full",
+    body: "Bookings, reminders and rebooking for hair, skin, nail and spa appointments.",
+  },
+  {
+    tag: "Gyms & fitness studios",
+    title: "Converts trials into members",
+    body: "Converts trial enquiries, reminds renewals and wins back members who stopped coming.",
+  },
+  {
+    tag: "Coaching & education",
     title: "Never misses an admission lead",
-    body: "Answers fee, batch and syllabus questions instantly, books a counselling call, follows up the fence-sitters.",
+    body: "Answers admission enquiries, books demo classes and reminds about fees and batches.",
   },
   {
-    tag: "Restaurants & cloud kitchens",
-    title: "Takes the order and the booking",
-    body: "Shares the menu, takes reservations and catering enquiries, answers timings and location on repeat.",
+    tag: "Retail stores & showrooms",
+    title: "Brings walk-ins back",
+    body: "Follows up showroom walk-ins, collects feedback and brings customers back with offers.",
   },
   {
-    tag: "Local services",
-    title: "Quotes and schedules the job",
-    body: "Electricians, packers, tutors, event teams — collects the detail, gives a ballpark, locks the slot.",
+    tag: "Travel agencies",
+    title: "Follows up until the booking",
+    body: "Qualifies trip enquiries, sends itineraries and follows up until the booking.",
+  },
+];
+
+const INSTAGRAM = [
+  {
+    tag: "01",
+    title: "Comments to DM",
+    body: "Keyword triggers on posts, reels and lives. Auto-reply to the comment publicly and send the details privately.",
+  },
+  {
+    tag: "02",
+    title: "AI sales agent in DMs",
+    body: "Answers questions, shares catalogue and quotes, captures name and number, and books calls.",
+  },
+  {
+    tag: "03",
+    title: "Story replies & mentions",
+    body: "Instantly responds when people reply to or mention you in stories.",
+  },
+  {
+    tag: "04",
+    title: "Smart follow-ups",
+    body: "Re-engages leads within Instagram’s messaging window, or moves them to WhatsApp with their consent.",
   },
 ];
 
@@ -186,20 +225,32 @@ const FAQ = [
     a: "No. It’s the same WhatsApp or Instagram they already have on their phone. Nothing to download, no new app, no link to click.",
   },
   {
+    q: "Can I keep using the WhatsApp app on my phone?",
+    a: "Yes — with WhatsApp’s coexistence option you can keep the Business App on your phone while Vaanii runs on the same number, or use a fresh number dedicated to the API.",
+  },
+  {
     q: "Which languages does it handle?",
-    a: "Hindi and English, on every plan.",
+    a: "Hindi, English and Hinglish, on every plan.",
+  },
+  {
+    q: "What counts as a new lead in my plan?",
+    a: "A lead is a unique new contact per day across your connected channels. Repeat messages from the same person are not counted again.",
   },
   {
     q: "How long until it’s live?",
-    a: "Usually within a day once your number is verified with Meta. We help you through the setup and review your first replies before switching it on.",
+    a: "About 10 minutes once your accounts are connected — no developers needed. We set up your WhatsApp Business number and Instagram account through Meta and handle the verification paperwork.",
   },
   {
     q: "When does a human take over?",
-    a: "On your rules — an order above a value you set, a frustrated tone, specific keywords, or a customer asking for a person. The chat hands over to your team with the full context attached.",
+    a: "On your rules — big orders, complaints, or a customer asking for a person. The chat moves to your team inbox with the full history attached.",
+  },
+  {
+    q: "Can I also send bulk WhatsApp broadcasts?",
+    a: "Yes. Broadcasts run on Meta’s official WhatsApp Business Platform with approved templates and opt-in tracking — CSV/Excel import, segments, scheduling and read tracking, with the AI agent handling every reply. Ask us to switch it on.",
   },
   {
     q: "Can I cancel?",
-    a: "Any time, month to month. No annual contract, no exit fee.",
+    a: "Any time — cancelling stops your next renewal. No exit fee.",
   },
 ];
 
@@ -219,7 +270,7 @@ export default function Home() {
               </h1>
               <p className="hero__sub">
                 Vaanii reads, answers, qualifies and books — on your own WhatsApp number or
-                Instagram account, in Hindi and English, while your team sleeps.
+                Instagram account, in Hindi, English and Hinglish, while your team sleeps.
               </p>
               <div className="hero__actions">
                 <a className="btn btn--lg" href="#pricing">
@@ -235,7 +286,7 @@ export default function Home() {
               <p className="hero__micro">
                 <span>No app for your customers</span>
                 <span>Works on your existing number or account</span>
-                <span>Live in a day</span>
+                <span>Live in 10 minutes</span>
               </p>
             </div>
             <ChatDemo />
@@ -301,7 +352,7 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal>
-            <h2 style={{ marginTop: "1.8rem" }}>Set it up once. It works every shift after that.</h2>
+            <h2 style={{ marginTop: "1.8rem" }}>Live in 10 minutes. No developers needed.</h2>
           </Reveal>
           <Reveal>
             <p className="beat__lead">
@@ -312,26 +363,31 @@ export default function Home() {
           <Reveal as="div" className="steps" group>
             <div className="step">
               <span className="step__n" />
-              <h3>Connect your number</h3>
+              <h3>Connect officially</h3>
               <p>
-                Link your WhatsApp number, Instagram account, or both, through Vaanii. Keep your
-                chat history.
+                We set up your WhatsApp Business number and Instagram account through Meta — and
+                handle the verification paperwork.
               </p>
             </div>
             <div className="step">
               <span className="step__n" />
-              <h3>Feed it your business</h3>
+              <h3>Train your AI agent</h3>
+              <p>Add your catalogue, prices, FAQs and booking slots. The agent learns your tone.</p>
+            </div>
+            <div className="step">
+              <span className="step__n" />
+              <h3>Go live</h3>
               <p>
-                Upload your catalogue, price list, FAQs and calendar. Vaanii learns what to say and
-                what to never say.
+                Switch the agent on for WhatsApp and Instagram, set hand-off rules, and add your
+                salespeople.
               </p>
             </div>
             <div className="step">
               <span className="step__n" />
-              <h3>Go live — and watch</h3>
+              <h3>Track &amp; scale</h3>
               <p>
-                It replies, qualifies, shares links, books slots, and hands the tricky ones to a
-                human with full context.
+                Daily reports on qualified leads, wins and lost reasons. Add more leads or seats as
+                you grow.
               </p>
             </div>
           </Reveal>
@@ -364,6 +420,30 @@ export default function Home() {
           </Reveal>
           <Reveal as="div" className="cases" group>
             {CASES.map((c) => (
+              <div key={c.tag} className="case">
+                <span className="case__tag">{c.tag}</span>
+                <h3>{c.title}</h3>
+                <p>{c.body}</p>
+              </div>
+            ))}
+          </Reveal>
+        </section>
+
+        {/* INSTAGRAM */}
+        <section className="wrap beat" id="instagram">
+          <span className="beat__time">16:30 &nbsp;·&nbsp; someone just commented &ldquo;price&rdquo;</span>
+          <Reveal>
+            <h2>Turn every Instagram comment into a customer.</h2>
+          </Reveal>
+          <Reveal>
+            <p className="beat__lead">
+              Someone comments &ldquo;price&rdquo; on your reel — they get a DM with the product,
+              price and a link in seconds. The same AI agent then sells, answers and follows up
+              inside Instagram.
+            </p>
+          </Reveal>
+          <Reveal as="div" className="cases cases--four" group>
+            {INSTAGRAM.map((c) => (
               <div key={c.tag} className="case">
                 <span className="case__tag">{c.tag}</span>
                 <h3>{c.title}</h3>
@@ -411,7 +491,13 @@ export default function Home() {
         <section className="wrap beat" id="pricing">
           <span className="beat__time">21:00 &nbsp;·&nbsp; still open for business</span>
           <Reveal>
-            <h2>Simple pricing. No lock-in.</h2>
+            <h2>Plans built around business outcomes.</h2>
+          </Reveal>
+          <Reveal>
+            <p className="beat__lead">
+              Simple AI plans for responding to enquiries, managing sales opportunities, and
+              generating new leads.
+            </p>
           </Reveal>
           <Reveal>
             <span className="trust-badge">
@@ -419,15 +505,19 @@ export default function Home() {
                 <path d="M12 2 4 5v6c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V5l-8-3z" />
                 <path d="m9 12 2 2 4-4" />
               </svg>
-              Built on the <b>official WhatsApp Business Platform</b> &amp;{" "}
-              <b>Instagram Graph API</b> — fully compliant, no ban risk.
+              Built on an <b>official Meta Tech Provider</b> platform — WhatsApp Business API &amp;
+              Instagram API, no ban risk.
             </span>
           </Reveal>
           <Pricing />
-          <p className="pricing__foot">
-            WhatsApp charges Meta a fee per 24-hour conversation window (Instagram doesn&rsquo;t). We
-            pass those through at cost and show them in your dashboard.
-          </p>
+          <div className="pricing__notes">
+            <h3>Important plan notes</h3>
+            <ul>
+              {PLAN_NOTES.map((n) => (
+                <li key={n}>{n}</li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         {/* INTEGRATIONS */}
@@ -438,12 +528,12 @@ export default function Home() {
           </Reveal>
           <Reveal>
             <p className="beat__lead">
-              CRM, e-commerce, payments — and enterprise integrations on demand with Scale.
+              CRM, e-commerce, payments — and custom workflows on AI Business and AI Growth 360.
             </p>
           </Reveal>
           <Reveal as="div" className="integrations" group>
             {INTEGRATIONS.map((i) => (
-              <div key={i.title} className={`integration${i.tag === "On Scale" ? " integration--soon" : ""}`}>
+              <div key={i.title} className={`integration${i.tag === "Included" ? "" : " integration--soon"}`}>
                 <div className="integration__ic" aria-hidden="true">
                   <svg viewBox="0 0 24 24">{i.icon}</svg>
                 </div>
@@ -548,7 +638,7 @@ export default function Home() {
               </span>
             </a>
           </div>
-          <p className="final__micro">Setup in a day · Cancel anytime · No card to start</p>
+          <p className="final__micro">Live in 10 minutes · Cancel anytime · Official Meta platform</p>
         </section>
       </main>
 
