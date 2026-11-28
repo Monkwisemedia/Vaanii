@@ -19,8 +19,8 @@ export default function PrivacyPage() {
       <ul>
         <li>Account details — name, business name, email address, phone number.</li>
         <li>
-          Billing details — handled directly by our payment processor, Razorpay. We receive your
-          subscription status and plan, never your full card or bank details.
+          Billing details — your chosen plan, payment status, and the payment references needed
+          to confirm what you&rsquo;ve paid. We never store your full card details.
         </li>
         <li>
           WhatsApp/Instagram business data you connect — your catalogue, price list, and the
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
       <p>We don&rsquo;t sell your data. We share it only with:</p>
       <ul>
         <li>
-          <strong>Razorpay</strong>, to process subscription payments.
+          Banks and payment providers, only as needed to process your payments.
         </li>
         <li>
           <strong>Supabase</strong>, our database and authentication infrastructure provider.

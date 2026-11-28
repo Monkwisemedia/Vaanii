@@ -34,12 +34,11 @@ export default function TermsPage() {
       <h2>Plans and billing</h2>
       <ul>
         <li>
-          Vaanii is billed as a recurring subscription (monthly or yearly, as chosen at
-          checkout) through Razorpay.
+          Vaanii is billed as a recurring subscription — monthly or yearly, as chosen when you
+          sign up. We share payment details with you directly; your plan is activated once
+          payment is received.
         </li>
-        <li>
-          Subscriptions renew automatically at the end of each billing cycle until cancelled.
-        </li>
+        <li>Subscriptions continue each billing cycle until cancelled.</li>
         <li>Prices shown on vaanii.in are in INR and may change with notice on this page.</li>
         <li>
           See our <a href="/refund-policy">Refund &amp; Cancellation Policy</a> for how

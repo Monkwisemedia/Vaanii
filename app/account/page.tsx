@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { logout } from "@/app/actions/auth";
-import { SITE, findTier } from "@/lib/site";
-import { Checkout } from "@/components/Checkout";
+import { SITE, findTier, formatINR } from "@/lib/site";
 import { BrandMark } from "@/components/BrandMark";
 
 export const metadata: Metadata = {
@@ -60,6 +60,19 @@ export default async function AccountPage() {
     (user.user_metadata?.interval as "monthly" | "yearly" | undefined) ||
     "monthly";
 
+  // Payments are collected offline for now. Record the plan request once so
+  // it shows up in the subscriptions table — the team flips status to
+  // "active" after payment, and from then on login goes straight to the portal.
+  if (pendingTier && !subscription) {
+    const { error } = await createAdminClient().from("subscriptions").insert({
+      user_id: user.id,
+      tier: pendingTier.id,
+      interval: pendingInterval,
+      status: "pending",
+    });
+    if (error) console.error("Couldn't record plan request", error);
+  }
+
   return (
     <div className="auth" style={{ alignItems: "flex-start", paddingTop: "6rem" }}>
       <div className="auth__card" style={{ maxWidth: 520 }}>
@@ -70,15 +83,15 @@ export default async function AccountPage() {
         {pendingTier ? (
           <>
             <div className="auth__note">
-              One step left — pay for the {pendingTier.name} plan and your Vaanii AI agent
-              unlocks immediately.
+              Request received for the <b>{pendingTier.name}</b> plan —{" "}
+              {formatINR(pendingTier.price[pendingInterval])} /{" "}
+              {pendingInterval === "monthly" ? "month" : "year"}.
             </div>
-            <Checkout
-              tier={pendingTier}
-              interval={pendingInterval}
-              email={user.email}
-              name={businessName}
-            />
+            <p style={{ color: "var(--ink-mid)", fontSize: ".95rem" }}>
+              Our team will contact you at {user.email} shortly to complete payment and switch on
+              your Vaanii AI agent. Once it&rsquo;s active, logging in here takes you straight to
+              your dashboard.
+            </p>
           </>
         ) : (
           <>

@@ -29,8 +29,8 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
         <h1>Create your account</h1>
         <p className="auth__sub">
           {tier.name} plan — {formatINR(tier.price[intervalParam])} /{" "}
-          {intervalParam === "monthly" ? "month" : "year"}. You&rsquo;ll pay after this step,
-          and can change plans any time.
+          {intervalParam === "monthly" ? "month" : "year"}. No payment now — our team will
+          contact you to confirm and activate it.
         </p>
 
         <SignupForm plan={tier.id} interval={intervalParam} />

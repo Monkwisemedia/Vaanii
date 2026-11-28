@@ -9,7 +9,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalLayout title="Refund & Cancellation Policy" updated="16 September 2026">
       <p>
-        Vaanii is a subscription service billed monthly or yearly through Razorpay. This page
+        Vaanii is a subscription service billed monthly or yearly. This page
         explains how cancellations and refunds work.
       </p>
 
@@ -42,8 +42,8 @@ export default function RefundPolicyPage() {
 
       <h2>How refunds are processed</h2>
       <p>
-        Approved refunds are issued to your original payment method through Razorpay, typically
-        within 5–7 business days of approval, depending on your bank.
+        Approved refunds are issued to your original payment method, typically within 5–7
+        business days of approval, depending on your bank.
       </p>
 
       <h2>Contact</h2>
